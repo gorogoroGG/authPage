@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>NotionApp 認証中...</title>
+    <script>
+        // NotionからリダイレクトされてきたときのURLクエリパラメータ（?code=XXXなど）を取得
+        const queryString = window.location.search;
+        
+        // アプリのカスタムURLスキーム（notionapp://auth）の後ろにそのままくっつけて転送
+        const appUrl = "notionapp://auth" + queryString;
+        
+        // 瞬時にアプリへ転送する
+        window.location.href = appUrl;
+    </script>
+</head>
+<body>
+    <p>アプリに戻っています... しばらくお待ち下さい。</p>
+    <p>もし自動で戻らない場合は <a href="#" onclick="window.location.href = appUrl;">こちらをタップ</a> してください。</p>
+</body>
+</html>

@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-    <meta charset="utf-8">
-    <title>NotionApp 認証中...</title>
-    <script>
-        // NotionからリダイレクトされてきたときのURLクエリパラメータ（?code=XXXなど）を取得
-        const queryString = window.location.search;
-        
-        // アプリのカスタムURLスキーム（notionapp://auth）の後ろにそのままくっつけて転送
-        const appUrl = "notionapp://auth" + queryString;
-        
-        // 瞬時にアプリへ転送する
-        window.location.href = appUrl;
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExNotion 認証中...</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const fallbackCallback = "notionapp://auth";
+    const requestedCallback = params.get("state") || fallbackCallback;
+    const allowedPattern = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/auth$/;
+    const callbackBase = allowedPattern.test(requestedCallback) ? requestedCallback : fallbackCallback;
+    const queryString = window.location.search;
+    const appUrl = callbackBase + queryString;
+
+    window.location.replace(appUrl);
+
+    window.redirectToExNotion = function redirectToExNotion() {
+      window.location.href = appUrl;
+    };
+  </script>
 </head>
 <body>
-    <p>アプリに戻っています... しばらくお待ち下さい。</p>
-    <p>もし自動で戻らない場合は <a href="#" onclick="window.location.href = appUrl;">こちらをタップ</a> してください。</p>
+  <p>アプリに戻っています... しばらくお待ち下さい。</p>
+  <p>もし自動で戻らない場合は <a href="#" onclick="window.redirectToExNotion(); return false;">こちらをタップ</a> してください。</p>
 </body>
 </html>
